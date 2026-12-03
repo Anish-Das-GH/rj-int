@@ -309,13 +309,13 @@ export const SITE_CONTENT = {
     ],
     agentPortalLink: {
       label: 'Agent Portal',
-      to: '/create-lead',
+      to: '/enquiry',
     },
     helpTitle: "We're Here to Help",
   },
 
   createLead: {
-    title: 'Create Lead',
+    title: 'Send Us an Enquiry',
     interactionTypes: [
       'International Query',
       'Domestic Query',

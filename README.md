@@ -18,7 +18,7 @@ npm run build
 ## Routes
 
 - `/` — Public landing page (`Home`) with hero, floating quote request form, services, clickable destinations, trust overview, contact details, and footer.
-- `/create-lead` — Internal **Create Lead** form (`Agent Portal` link in the footer) with searchable country-code phone input, Mountain Time (`America/Edmonton`) follow-up scheduling, Tiptap rich-text notes editor, and `localStorage` draft persistence.
+- `/enquiry` — Standalone **enquiry** form (`Agent Portal` link in the footer; `/create-lead` redirects here) with the fields of the CRM's `POST /api/v1/public/enquiries` route, searchable country-code phone input, and `localStorage` draft persistence.
 
 ## Editing Static Content
 

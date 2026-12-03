@@ -30,7 +30,7 @@ export default function CreateLead() {
         {/* Main White Card */}
         <main className="mt-5">
           <LeadFormCard
-            id="create-lead-form"
+            id="enquiry-form"
             showCardHeader={false}
             draftStorageKey="rjit_create_lead_draft_v1"
             onSuccessToast={setToast}

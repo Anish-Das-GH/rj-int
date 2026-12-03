@@ -59,9 +59,9 @@ export default function Home() {
       <main id="main-content">
         <Hero />
 
-        {/* Lead Form Section placed directly above Our Services */}
+        {/* Enquiry Form Section placed directly above Our Services */}
         <section
-          aria-label="Create Lead Form"
+          aria-label="Enquiry form"
           className="bg-[#F7F8FB] pt-12 sm:pt-16"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

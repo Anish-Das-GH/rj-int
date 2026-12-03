@@ -16,3 +16,8 @@ Thumbs.db
 *.local
 .vscode/*
 !.vscode/extensions.json
+
+# Environment files (keep .env.example)
+.env
+.env.*
+!.env.example

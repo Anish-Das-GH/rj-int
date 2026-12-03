@@ -1,6 +1,6 @@
 import { Suspense, lazy } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Home from './pages/Home';
 
 const CreateLead = lazy(() => import('./pages/CreateLead'));
@@ -20,7 +20,11 @@ export default function App() {
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/create-lead" element={<CreateLead />} />
+            <Route path="/enquiry" element={<CreateLead />} />
+            <Route
+              path="/create-lead"
+              element={<Navigate to="/enquiry" replace />}
+            />
           </Routes>
         </Suspense>
       </BrowserRouter>
