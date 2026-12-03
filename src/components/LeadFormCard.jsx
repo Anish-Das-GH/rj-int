@@ -34,6 +34,8 @@ function buildDefaultValues() {
     returnDate: '',
     paxCount: '',
     message: '',
+    // Honeypot: hidden from people, must stay empty. Bots that fill it get rejected by the API.
+    website: '',
   };
 }
 
@@ -48,6 +50,7 @@ function loadDraftSafely(storageKey) {
     const defaults = buildDefaultValues();
     const draft = { ...defaults };
     for (const key of Object.keys(defaults)) {
+      if (key === 'website') continue; // never restore the honeypot
       if (typeof parsed[key] === 'string') draft[key] = parsed[key];
     }
     return draft;
@@ -68,6 +71,8 @@ function buildPayload(data, captchaToken) {
   if (data.returnDate) payload.returnDate = data.returnDate;
   if (data.paxCount) payload.paxCount = Number(data.paxCount);
   if (data.message) payload.message = data.message;
+  // Sent only when filled, which only a bot does; the API then rejects it.
+  if (data.website) payload.website = data.website;
   if (captchaToken) payload.captchaToken = captchaToken;
   return payload;
 }
@@ -402,6 +407,21 @@ export default function LeadFormCard({
             </span>
           </div>
         </div>
+      </div>
+
+      {/* Honeypot: off-screen and skipped by keyboard and screen readers, so people never fill it */}
+      <div
+        aria-hidden="true"
+        className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+      >
+        <label htmlFor={fid('website')}>Website</label>
+        <input
+          id={fid('website')}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register('website')}
+        />
       </div>
 
       {TURNSTILE_SITE_KEY && (

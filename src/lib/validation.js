@@ -63,6 +63,8 @@ export const enquirySchema = z
         'Enter a whole number from 1 to 99'
       ),
     message: z.string().trim().max(2000, 'At most 2000 characters'),
+    // Honeypot: not validated here, so a bot gets no hint; the API rejects it if filled.
+    website: z.string().optional().default(''),
   })
   .superRefine((data, ctx) => {
     const phone = buildPhone(data.countryCode, data.phoneNumber);
